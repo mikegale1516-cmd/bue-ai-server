@@ -15,7 +15,7 @@ let chatHistory = [
 	{
 		role: "assistant",
 		content:
-			"Hello! I'm an LLM chat app powered by Cloudflare Workers AI. How can I help you today?",
+			"Hello! I'm BUË AI, your intelligent technical assistant developed by Gale Technologies, LLC. I'm here to help with network diagnostics, troubleshooting, engineering and intelligent problem-solving.",
 	},
 ];
 let isProcessing = false;
