@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,6 @@
     <link rel="icon" href="bue-logo.png">
 
     <style>
-
         :root {
             --background: #111111;
             --panel: #202020;
@@ -63,6 +61,26 @@
             width: 60px;
             height: auto;
             object-fit: contain;
+            transform-origin: center;
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                transform: scale(0.96);
+                filter: drop-shadow(0 0 4px rgba(0, 85, 204, 0.45));
+            }
+
+            50% {
+                transform: scale(1.06);
+                filter: drop-shadow(0 0 12px rgba(0, 120, 255, 0.9));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo {
+                animation: none;
+            }
         }
 
         h1 {
@@ -234,7 +252,6 @@
         }
 
         @media (max-width: 600px) {
-
             .app {
                 padding: 20px;
             }
@@ -264,454 +281,365 @@
                 font-size: 13px;
             }
         }
-
     </style>
 </head>
 
 <body>
+    <div class="app">
 
-<div class="app">
+        <!-- HEADER -->
+        <header>
+            <div class="header-row">
+                <div class="brand">
+                    <img
+                        src="bue-logo.png"
+                        class="logo"
+                        alt="BUË Logo"
+                    >
 
-    <!-- HEADER -->
+                    <h1>BUË AI</h1>
+                </div>
 
-    <header>
-
-        <div class="header-row">
-
-            <div class="brand">
-
-                <img
-                    src="bue-logo.png"
-                    class="logo"
-                    alt="BUË Logo"
+                <button
+                    class="menu-button"
+                    onclick="toggleMenu()"
+                    aria-label="Open menu"
                 >
-
-                <h1>BUË AI</h1>
-
+                    ☰
+                </button>
             </div>
+
+            <div class="subtitle">
+                BINARY UNDERSTANDING ENGINE
+            </div>
+
+            <div class="menu" id="menu">
+                <button onclick="newChat()">
+                    New Conversation
+                </button>
+
+                <button onclick="showAbout()">
+                    About BUË AI
+                </button>
+            </div>
+        </header>
+
+        <!-- CHAT MESSAGES -->
+        <main>
+            <div class="messages" id="messages">
+                <div class="message assistant-message">
+                    Hello! I'm BUË AI, your intelligent technical assistant developed by Gale Technologies, LLC. I'm here to help with network diagnostics, troubleshooting, engineering and intelligent problem-solving.
+                </div>
+            </div>
+
+            <div class="welcome" id="welcome">
+                <h2>How can I assist you today?</h2>
+            </div>
+        </main>
+
+        <!-- CHAT INPUT -->
+        <div id="attachment-name"></div>
+
+        <form class="composer" id="chat-form">
+            <input
+                type="file"
+                id="file-input"
+                accept=".txt,.csv,.json,.log,.md"
+                hidden
+            >
 
             <button
-                class="menu-button"
-                onclick="toggleMenu()"
-                aria-label="Open menu"
+                type="button"
+                class="attach-button"
+                onclick="document.getElementById('file-input').click()"
+                aria-label="Attach file"
             >
-                ☰
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.4-8.4"/>
+                </svg>
             </button>
 
-        </div>
+            <textarea
+                id="user-input"
+                placeholder="Ask BUË AI..."
+                rows="1"
+                aria-label="Ask BUË AI"
+            ></textarea>
 
-        <div class="subtitle">
-            BINARY UNDERSTANDING ENGINE
-        </div>
-
-        <div class="menu" id="menu">
-
-            <button onclick="newChat()">
-                New Conversation
-            </button>
-
-            <button onclick="showAbout()">
-                About BUË AI
-            </button>
-
-        </div>
-
-    </header>
-
-    <!-- CHAT MESSAGES -->
-
-    <main>
-
-        <div class="messages" id="messages">
-
-            <div class="message assistant-message">
-Hello! I'm BUË AI, your intelligent technical assistant developed by Gale Technologies, LLC. I'm here to help with network diagnostics, troubleshooting, engineering and intelligent problem-solving.
-            </div>
-
-        </div>
-
-        <div class="welcome" id="welcome">
-
-            <h2>How can I assist you today?</h2>
-
-        </div>
-
-    </main>
-
-    <!-- CHAT INPUT -->
-
-    <div id="attachment-name"></div>
-
-    <form class="composer" id="chat-form">
-
-        <input
-            type="file"
-            id="file-input"
-            accept=".txt,.csv,.json,.log,.md"
-            hidden
-        >
-
-        <button
-            type="button"
-            class="attach-button"
-            onclick="document.getElementById('file-input').click()"
-            aria-label="Attach file"
-        >
-
-            <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
+            <button
+                class="send-button"
+                id="send-button"
+                type="submit"
+                aria-label="Send message"
             >
-                <path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.4-8.4"/>
-            </svg>
-
-        </button>
-
-        <textarea
-            id="user-input"
-            placeholder="Ask BUË AI..."
-            rows="1"
-            aria-label="Ask BUË AI"
-        ></textarea>
-
-        <button
-            class="send-button"
-            id="send-button"
-            type="submit"
-            aria-label="Send message"
-        >
-            ↑
-        </button>
-
-    </form>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <p>
-            Engineered to Understand. Designed to Learn.
-        </p>
-
-        <p>
-            Powered by BUËLINK
-        </p>
-
-        <p>
-            A Gale Technologies Company
-        </p>
-
-    </footer>
-
-</div>
-
-<script>
-
-    const API_URL = "/api/chat";
-
-    let conversation = [];
-    let attachment = "";
-    let busy = false;
-
-    const messages = document.getElementById("messages");
-    const input = document.getElementById("user-input");
-    const sendButton = document.getElementById("send-button");
-
-    const greeting =
-        "Hello! I'm BUË AI, your intelligent technical assistant " +
-        "developed by Gale Technologies, LLC. I'm here to help " +
-        "with network diagnostics, troubleshooting, engineering " +
-        "and intelligent problem-solving.";
-
-    function toggleMenu() {
-
-        const menu = document.getElementById("menu");
-
-        menu.style.display =
-            menu.style.display === "block"
-            ? "none"
-            : "block";
-
-    }
-
-    function showAbout() {
-
-        alert(
-            "BUË AI\n" +
-            "Binary Understanding Engine\n\n" +
-            "Engineered to Understand. Designed to Learn.\n\n" +
-            "Powered by BUËLINK\n" +
-            "A Gale Technologies Company"
-        );
-
-    }
-
-    function newChat() {
-
-        if (busy) return;
-
-        conversation = [];
-        attachment = "";
-        messages.replaceChildren();
-
-        addMessage(greeting, "assistant");
-
-        document.getElementById("welcome").style.display = "flex";
-        document.getElementById("menu").style.display = "none";
-        document.getElementById("attachment-name").textContent = "";
-        document.getElementById("file-input").value = "";
-
-        input.value = "";
-
-    }
-
-    function addMessage(text, role) {
-
-        const message = document.createElement("div");
-
-        message.className =
-            "message " + role + "-message";
-
-        message.textContent = text;
-
-        messages.appendChild(message);
-
-        window.scrollTo(0, document.body.scrollHeight);
-
-        return message;
-
-    }
-
-    function extractText(data) {
-
-        return data.response
-            ?? data.choices?.[0]?.delta?.content
-            ?? data.choices?.[0]?.message?.content
-            ?? data.result?.response
-            ?? data.text
-            ?? "";
-
-    }
-
-    async function readResponse(response, output) {
-
-        const contentType =
-            response.headers.get("content-type") || "";
-
-        let answer = "";
-
-        if (contentType.includes("text/event-stream")) {
-
-            const reader = response.body.getReader();
-            const decoder = new TextDecoder();
-
-            let buffer = "";
-
-            while (true) {
-
-                const { value, done } = await reader.read();
-
-                if (done) {
-                    buffer += decoder.decode();
-                } else {
-                    buffer += decoder.decode(value, { stream: true });
-                }
-
-                const lines = buffer.split("\n");
-
-                buffer = done ? "" : lines.pop();
-
-                for (const line of lines) {
-
-                    if (!line.startsWith("data:")) continue;
-
-                    const data = line.slice(5).trim();
-
-                    if (!data || data === "[DONE]") continue;
-
-                    try {
-
-                        const parsed = JSON.parse(data);
-
-                        answer += extractText(parsed);
-
-                        output.textContent = answer;
-
-                    } catch (error) {
-                        console.error(error);
-                    }
-
-                }
-
-                if (done) break;
-
-            }
-
-        } else if (contentType.includes("application/json")) {
-
-            const data = await response.json();
-
-            answer = extractText(data);
-
-        } else {
-
-            answer = await response.text();
-
+                ↑
+            </button>
+        </form>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                Engineered to Understand. Designed to Learn.
+            </p>
+
+            <p>
+                Powered by BUËLINK
+            </p>
+
+            <p>
+                A Gale Technologies Company
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const API_URL = "/api/chat";
+
+        let conversation = [];
+        let attachment = "";
+        let busy = false;
+
+        const messages = document.getElementById("messages");
+        const input = document.getElementById("user-input");
+        const sendButton = document.getElementById("send-button");
+
+        const greeting =
+            "Hello! I'm BUË AI, your intelligent technical assistant " +
+            "developed by Gale Technologies, LLC. I'm here to help " +
+            "with network diagnostics, troubleshooting, engineering " +
+            "and intelligent problem-solving.";
+
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+
+            menu.style.display =
+                menu.style.display === "block"
+                    ? "none"
+                    : "block";
         }
 
-        if (!answer.trim()) {
-            throw new Error("No response received.");
+        function showAbout() {
+            alert(
+                "BUË AI\n" +
+                "Binary Understanding Engine\n\n" +
+                "Engineered to Understand. Designed to Learn.\n\n" +
+                "Powered by BUËLINK\n" +
+                "A Gale Technologies Company"
+            );
         }
 
-        output.textContent = answer;
-
-        return answer;
-
-    }
-
-    document.getElementById("chat-form")
-        .addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
+        function newChat() {
             if (busy) return;
 
-            const text = input.value.trim();
+            conversation = [];
+            attachment = "";
+            messages.replaceChildren();
 
-            if (!text && !attachment) return;
+            addMessage(greeting, "assistant");
 
-            busy = true;
-
-            sendButton.disabled = true;
-
-            document.getElementById("welcome")
-                .style.display = "none";
-
-            addMessage(text || "Review attached file.", "user");
-
-            const outgoing = {
-                role: "user",
-                content: text + (attachment ? "\n\n" + attachment : "")
-            };
+            document.getElementById("welcome").style.display = "flex";
+            document.getElementById("menu").style.display = "none";
+            document.getElementById("attachment-name").textContent = "";
+            document.getElementById("file-input").value = "";
 
             input.value = "";
-
-            const output =
-                addMessage("BUË is thinking...", "assistant");
-
-            try {
-
-                const response = await fetch(API_URL, {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        messages: [...conversation, outgoing]
-                    })
-
-                });
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        "Server error: " + response.status
-                    );
-
-                }
-
-                const answer =
-                    await readResponse(response, output);
-
-                conversation.push(outgoing);
-
-                conversation.push({
-                    role: "assistant",
-                    content: answer
-                });
-
-                attachment = "";
-
-                document.getElementById("file-input").value = "";
-
-                document.getElementById("attachment-name")
-                    .textContent = "";
-
-            } catch (error) {
-
-                output.textContent =
-                    "Unable to connect to BUË AI.\n" +
-                    error.message;
-
-                input.value = text;
-
-            } finally {
-
-                busy = false;
-                sendButton.disabled = false;
-
-                window.scrollTo(
-                    0,
-                    document.body.scrollHeight
-                );
-
-            }
-
-        });
-
-    document.getElementById("file-input")
-        .addEventListener("change", async function(event) {
-
-            if (busy) return;
-
-            const file = event.target.files[0];
-
-            if (!file) return;
-
-            if (file.size > 24000) {
-
-                alert("Please select a text file under 24 KB.");
-
-                event.target.value = "";
-
-                return;
-
-            }
-
-            attachment =
-                "Attached file: " + file.name +
-                "\n\n" + await file.text();
-
-            document.getElementById("attachment-name")
-                .textContent = "Attached: " + file.name;
-
-        });
-
-    input.addEventListener("keydown", function(event) {
-
-        if (
-            event.key === "Enter" &&
-            !event.shiftKey &&
-            !event.isComposing
-        ) {
-
-            event.preventDefault();
-
-            document.getElementById("chat-form")
-                .requestSubmit();
-
         }
 
-    });
+        function addMessage(text, role) {
+            const message = document.createElement("div");
 
-</script>
+            message.className = "message " + role + "-message";
+            message.textContent = text;
 
+            messages.appendChild(message);
+            window.scrollTo(0, document.body.scrollHeight);
+
+            return message;
+        }
+
+        function extractText(data) {
+            return data.response
+                ?? data.choices?.[0]?.delta?.content
+                ?? data.choices?.[0]?.message?.content
+                ?? data.result?.response
+                ?? data.text
+                ?? "";
+        }
+
+        async function readResponse(response, output) {
+            const contentType =
+                response.headers.get("content-type") || "";
+
+            let answer = "";
+
+            if (contentType.includes("text/event-stream")) {
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                let buffer = "";
+
+                while (true) {
+                    const { value, done } = await reader.read();
+
+                    if (done) {
+                        buffer += decoder.decode();
+                    } else {
+                        buffer += decoder.decode(value, { stream: true });
+                    }
+
+                    const lines = buffer.split("\n");
+                    buffer = done ? "" : lines.pop();
+
+                    for (const line of lines) {
+                        if (!line.startsWith("data:")) continue;
+
+                        const data = line.slice(5).trim();
+
+                        if (!data || data === "[DONE]") continue;
+
+                        try {
+                            const parsed = JSON.parse(data);
+
+                            answer += extractText(parsed);
+                            output.textContent = answer;
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    }
+
+                    if (done) break;
+                }
+            } else if (contentType.includes("application/json")) {
+                const data = await response.json();
+                answer = extractText(data);
+            } else {
+                answer = await response.text();
+            }
+
+            if (!answer.trim()) {
+                throw new Error("No response received.");
+            }
+
+            output.textContent = answer;
+            return answer;
+        }
+
+        document.getElementById("chat-form")
+            .addEventListener("submit", async function(event) {
+                event.preventDefault();
+
+                if (busy) return;
+
+                const text = input.value.trim();
+
+                if (!text && !attachment) return;
+
+                busy = true;
+                sendButton.disabled = true;
+
+                document.getElementById("welcome")
+                    .style.display = "none";
+
+                addMessage(text || "Review attached file.", "user");
+
+                const outgoing = {
+                    role: "user",
+                    content: text + (attachment ? "\n\n" + attachment : "")
+                };
+
+                input.value = "";
+
+                const output =
+                    addMessage("BUË is thinking...", "assistant");
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            messages: [...conversation, outgoing]
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(
+                            "Server error: " + response.status
+                        );
+                    }
+
+                    const answer = await readResponse(response, output);
+
+                    conversation.push(outgoing);
+                    conversation.push({
+                        role: "assistant",
+                        content: answer
+                    });
+
+                    attachment = "";
+
+                    document.getElementById("file-input").value = "";
+                    document.getElementById("attachment-name")
+                        .textContent = "";
+                } catch (error) {
+                    output.textContent =
+                        "Unable to connect to BUË AI.\n" +
+                        error.message;
+
+                    input.value = text;
+                } finally {
+                    busy = false;
+                    sendButton.disabled = false;
+
+                    window.scrollTo(
+                        0,
+                        document.body.scrollHeight
+                    );
+                }
+            });
+
+        document.getElementById("file-input")
+            .addEventListener("change", async function(event) {
+                if (busy) return;
+
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                if (file.size > 24000) {
+                    alert("Please select a text file under 24 KB.");
+                    event.target.value = "";
+                    return;
+                }
+
+                attachment =
+                    "Attached file: " + file.name +
+                    "\n\n" + await file.text();
+
+                document.getElementById("attachment-name")
+                    .textContent = "Attached: " + file.name;
+            });
+
+        input.addEventListener("keydown", function(event) {
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.isComposing
+            ) {
+                event.preventDefault();
+
+                document.getElementById("chat-form")
+                    .requestSubmit();
+            }
+        });
+    </script>
 </body>
 </html>
